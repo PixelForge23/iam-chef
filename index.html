@@ -1,169 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>I AM CHEF – Premium Recipes | Modern Cooking & Recipe Website</title>
-<meta name="description" content="I AM CHEF – Premium Recipes. Explore curated recipes, categories, cooking tips, and a fast, mobile-friendly recipe experience." />
-<link rel="canonical" href="https://iamchef.example.com/" />
-<meta property="og:title" content="I AM CHEF – Premium Recipes" />
-<meta property="og:description" content="Curated premium recipes with a fast, mobile-friendly experience." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="assets/images/og-cover.webp" />
-<meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I AM CHEF – Premium Recipes | Discover the Art of Cooking</title>
+  <meta name="description" content="I AM CHEF – Premium Recipes. Explore delicious recipes, discover new flavors, and create unforgettable meals with easy step-by-step instructions." />
+  <meta name="theme-color" content="#1a0b2e" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+  <!-- Skip link for accessibility -->
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="container nav-wrap">
-    <a class="brand" href="index.html" aria-label="I AM CHEF home">
-      <span class="brand-mark">IC</span>
-      <span class="brand-text">I AM CHEF</span>
-    </a>
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand" data-nav="home" aria-label="I AM CHEF home">
+        <span class="brand-mark">I</span>
+        <span class="brand-text">I AM <strong>CHEF</strong></span>
+      </a>
 
-    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
-      <span></span><span></span><span></span>
-    </button>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#home" data-nav="home" class="nav-link active">Home</a>
+        <a href="#recipes" data-nav="recipes" class="nav-link">Recipes</a>
+        <a href="#categories" data-nav="categories" class="nav-link">Categories</a>
+        <a href="#about" data-nav="about" class="nav-link">About</a>
+        <a href="#contact" data-nav="contact" class="nav-link">Contact</a>
+      </nav>
 
-    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="#recipes">Recipes</a>
-      <a href="#categories">Categories</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <button class="icon-btn" id="searchToggle" aria-label="Search recipes">🔍</button>
-    </nav>
-  </div>
-
-  <div class="search-bar" id="searchBar" hidden>
-    <div class="container">
-      <label for="searchInput" class="visually-hidden">Search recipes</label>
-      <input id="searchInput" type="search" placeholder="Search by name, ingredient, cuisine or diet…" autocomplete="off" />
-      <button id="clearSearch" class="ghost-btn" type="button">Clear</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-  </div>
-</header>
+  </header>
 
-<main id="main">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Premium Cooking Experience</p>
-        <h1>Cook like a chef, every single day.</h1>
-        <p class="hero-lead">Handpicked recipes, clear steps, and kitchen-tested tips — all in one elegant place.</p>
-        <a class="primary-btn" href="#recipes">Explore Recipes</a>
-        <ul class="stats" aria-label="Recipe statistics">
-          <li><strong id="statRecipes">0</strong><span>Recipes</span></li>
-          <li><strong>14+</strong><span>Categories</span></li>
-          <li><strong>100%</strong><span>Kitchen tested</span></li>
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-brand reveal">I AM CHEF</p>
+        <h1 class="hero-title reveal">Discover the <span>Art</span> of Cooking</h1>
+        <p class="hero-subtitle reveal">Explore delicious recipes, discover new flavors, and create unforgettable meals.</p>
+        <div class="hero-actions reveal">
+          <a href="#recipes" class="btn btn-primary" id="exploreBtn">Explore Recipes</a>
+          <a href="#about" class="btn btn-ghost">Discover More</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-plate">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+               alt="Plated gourmet dish" width="900" height="900" loading="eager" />
+        </div>
+        <span class="float-item f1">🍜</span>
+        <span class="float-item f2">🥗</span>
+        <span class="float-item f3">🍰</span>
+        <span class="float-item f4">🍤</span>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED RECIPES ================= -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-head">
+          <h2>Featured Recipes</h2>
+          <p>Hand-picked dishes our chefs love right now.</p>
+        </div>
+        <div class="recipe-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= POPULAR RECIPES ================= -->
+    <section class="section section-alt" id="popular">
+      <div class="container">
+        <div class="section-head">
+          <h2>Popular Recipes</h2>
+          <p>Most-loved recipes by the I AM CHEF community.</p>
+        </div>
+        <div class="recipe-grid" id="popularGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORIES ================= -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <h2>Explore Categories</h2>
+          <p>Find your next meal by category.</p>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= LATEST RECIPES ================= -->
+    <section class="section section-alt" id="latest">
+      <div class="container">
+        <div class="section-head">
+          <h2>Latest Recipes</h2>
+          <p>Fresh from the I AM CHEF kitchen.</p>
+        </div>
+        <div class="recipe-grid" id="latestGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= WHY CHOOSE ================= -->
+    <section class="section why" id="why">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Choose I AM CHEF?</h2>
+          <p>Premium recipes crafted for every home cook.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card"><span>👩‍🍳</span><h3>Chef-Tested</h3><p>Every recipe is tested for flavor, clarity and reliability.</p></div>
+          <div class="why-card"><span>⚡</span><h3>Fast &amp; Simple</h3><p>Clear steps and smart prep times that fit your day.</p></div>
+          <div class="why-card"><span>🌿</span><h3>For Everyone</h3><p>Vegetarian, non-vegetarian, healthy and indulgent options.</p></div>
+          <div class="why-card"><span>📱</span><h3>Mobile First</h3><p>A smooth, fast experience on every device.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+        <div class="about-text">
+          <h2>About I AM CHEF</h2>
+          <p>I AM CHEF is a premium recipe platform built for curious cooks. We believe great food starts with clear recipes, honest ingredients and a little creativity.</p>
+          <p>From quick breakfasts to show-stopping desserts, every dish is presented with step-by-step guidance, cooking tips and beautiful photography so you can cook with confidence.</p>
+        </div>
+        <div class="about-visual">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80"
+               alt="Chef preparing food in a kitchen" width="800" height="600" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NEWSLETTER / FOLLOW ================= -->
+    <section class="section newsletter" id="contact">
+      <div class="container newsletter-box">
+        <h2>Stay Inspired</h2>
+        <p>Follow I AM CHEF for fresh recipes and cooking inspiration.</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RECIPES / SEARCH / FILTER / PAGINATION ================= -->
+    <section class="section section-alt" id="recipes">
+      <div class="container">
+        <div class="section-head">
+          <h2>All Recipes</h2>
+          <p>Search by name, ingredient, category or food type.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <label class="sr-only" for="searchInput">Search recipes</label>
+            <input type="search" id="searchInput" placeholder="Search recipes, ingredients..." autocomplete="off" />
+          </div>
+          <div class="filter-chips" id="filterChips" role="tablist" aria-label="Recipe filters">
+            <button class="chip active" data-filter="all">All Recipes</button>
+            <button class="chip" data-filter="vegetarian">Vegetarian</button>
+            <button class="chip" data-filter="non-vegetarian">Non-Vegetarian</button>
+            <button class="chip" data-filter="popular">Popular</button>
+            <button class="chip" data-filter="latest">Latest</button>
+          </div>
+        </div>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+
+        <div class="recipe-grid" id="recipesGrid"></div>
+
+        <nav class="pagination" id="pagination" aria-label="Recipe pagination"></nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand"><span class="brand-mark">I</span><span class="brand-text">I AM <strong>CHEF</strong></span></div>
+        <p class="footer-desc">Premium recipes for everyday cooks. Discover, cook and share unforgettable meals.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#recipes">Recipes</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
-      <div class="hero-media" aria-hidden="true">
-        <img src="assets/images/hero-chef.webp" alt="" width="640" height="640" loading="eager" decoding="async" />
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURED -->
-  <section class="section" id="featured">
-    <div class="container">
-      <header class="section-head">
-        <h2>Featured Recipes</h2>
-        <p>Popular picks loved by home cooks.</p>
-      </header>
-      <div class="recipe-grid" id="featuredGrid" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- CATEGORIES -->
-  <section class="section alt" id="categories">
-    <div class="container">
-      <header class="section-head">
-        <h2>Recipe Categories</h2>
-        <p>Find exactly what you're craving.</p>
-      </header>
-      <div class="category-chips" id="categoryChips" role="group" aria-label="Recipe categories"></div>
-    </div>
-  </section>
-
-  <!-- RECIPES + FILTERS -->
-  <section class="section" id="recipes">
-    <div class="container">
-      <header class="section-head">
-        <h2 id="recipesHeading">Latest Recipes</h2>
-        <p id="recipesCount" class="muted"></p>
-      </header>
-      <div id="recipeGrid" class="recipe-grid" aria-live="polite"></div>
-      <p id="noResults" class="empty-state" hidden>No recipes matched your search. Try a different keyword or category.</p>
-      <nav class="pagination" id="pagination" aria-label="Recipe pagination"></nav>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="section alt" id="about">
-    <div class="container about-grid">
       <div>
-        <h2>About I AM CHEF</h2>
-        <p>I AM CHEF is a premium recipe destination built for home cooks who value clarity, taste, and speed. Every recipe is structured, tested, and presented without clutter.</p>
+        <h3>Categories</h3>
+        <ul id="footerCategories"></ul>
       </div>
-      <div class="about-stats">
-        <div><strong>Fast</strong><span>Lazy-loaded images</span></div>
-        <div><strong>Accessible</strong><span>Keyboard friendly</span></div>
-        <div><strong>Private</strong><span>Favorites stay local</span></div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>hello@iamchef.example</li>
+          <li>Social: @iamchef</li>
+          <li>Support: Mon–Fri</li>
+        </ul>
       </div>
     </div>
-  </section>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> I AM CHEF. All rights reserved.</p>
+    </div>
+  </footer>
 
-  <!-- FAVORITES -->
-  <section class="section" id="favorites">
-    <div class="container">
-      <header class="section-head">
-        <h2>Your Favorites</h2>
-        <p class="muted">Saved locally on this device.</p>
-      </header>
-      <div id="favoritesGrid" class="recipe-grid" aria-live="polite"></div>
-      <p id="noFavorites" class="empty-state" hidden>You haven't saved any recipes yet.</p>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer" id="contact">
-  <div class="container footer-grid">
-    <div>
-      <h3>I AM CHEF</h3>
-      <p>Premium recipes, made simple.</p>
-    </div>
-    <div>
-      <h4>Explore</h4>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="#recipes">Recipes</a></li>
-        <li><a href="#categories">Categories</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <ul>
-        <li><a href="mailto:hello@iamchef.example.com">hello@iamchef.example.com</a></li>
-        <li><a href="https://instagram.com" rel="noopener" target="_blank">Instagram</a></li>
-        <li><a href="https://youtube.com" rel="noopener" target="_blank">YouTube</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Legal</h4>
-      <ul>
-        <li><a href="sitemap.xml">Sitemap</a></li>
-        <li><a href="robots.txt">Robots</a></li>
-      </ul>
-    </div>
+  <!-- ================= RECIPE DETAIL OVERLAY / PAGE ================= -->
+  <div class="detail-view" id="detailView" hidden aria-live="polite">
+    <div class="detail-inner" id="detailInner"></div>
   </div>
-  <p class="copyright">© <span id="year"></span> I AM CHEF. All rights reserved.</p>
-</footer>
 
-<script src="app.js" defer></script>
+  <script type="application/ld+json" id="recipeJsonLd"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
