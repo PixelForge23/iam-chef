@@ -1,526 +1,169 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>I AM CHEF - Premium Recipes</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #100c18;
-            color: white;
-        }
-
-        /* NAVBAR */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 7%;
-            background: #171020;
-        }
-
-        .logo {
-            font-size: 27px;
-            font-weight: bold;
-            color: #ffc857;
-        }
-
-        .nav-links {
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-        }
-
-        /* HERO */
-        .hero {
-            min-height: 90vh;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            padding: 60px 7%;
-            background: linear-gradient(
-                120deg,
-                #100c18,
-                #281632,
-                #100c18
-            );
-        }
-
-        .hero-container {
-            width: 100%;
-            max-width: 1300px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .hero-content {
-            z-index: 2;
-            animation: slideLeft 1.2s ease;
-        }
-
-        .hero-tag {
-            display: inline-block;
-            color: #ffc857;
-            border: 1px solid #ffc857;
-            padding: 10px 18px;
-            border-radius: 30px;
-            font-size: 12px;
-            letter-spacing: 2px;
-            margin-bottom: 25px;
-        }
-
-        .hero-content h1 {
-            font-size: clamp(40px, 5vw, 70px);
-            line-height: 1.2;
-        }
-
-        .highlight {
-            color: #ffbd42;
-            text-shadow: 0 0 25px #ffbd4266;
-        }
-
-        .emoji {
-            display: inline-block;
-            animation: bounce 2s infinite;
-        }
-
-        .hero-content p {
-            max-width: 500px;
-            color: #d5cbdc;
-            font-size: 17px;
-            line-height: 1.8;
-            margin: 25px 0;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 16px 30px;
-            background: linear-gradient(45deg, #ffb52e, #ffdf82);
-            color: #241526;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 40px;
-            transition: .4s;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 10px 35px #ffb52e66;
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 45px;
-            margin-top: 40px;
-        }
-
-        .hero-stats h3 {
-            color: #ffc857;
-            font-size: 28px;
-        }
-
-        .hero-stats span {
-            font-size: 13px;
-            color: #c7bdce;
-        }
-
-        /* CHEF IMAGE */
-        .hero-image {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 480px;
-            animation: slideRight 1.3s ease;
-        }
-
-        .chef-img {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 490px;
-            max-height: 540px;
-            object-fit: contain;
-            filter: drop-shadow(0 15px 35px #0008);
-            animation: chefFloat 4s ease-in-out infinite;
-        }
-
-        .image-glow {
-            position: absolute;
-            width: 350px;
-            height: 350px;
-            border-radius: 50%;
-            background: #ffb52e;
-            filter: blur(110px);
-            opacity: .25;
-        }
-
-        /* FLOATING FOOD */
-        .floating-food {
-            position: absolute;
-            z-index: 3;
-            font-size: 45px;
-            animation: foodFloat 4s ease-in-out infinite;
-        }
-
-        .food-one {
-            top: 10%;
-            left: 5%;
-        }
-
-        .food-two {
-            top: 20%;
-            right: 2%;
-            animation-delay: 1s;
-        }
-
-        .food-three {
-            bottom: 12%;
-            left: 8%;
-            animation-delay: 2s;
-        }
-
-        .food-four {
-            bottom: 15%;
-            right: 5%;
-            animation-delay: .5s;
-        }
-
-        /* SPARKLE */
-        .hero-bg-effects {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-
-        .sparkle {
-            position: absolute;
-            color: #ffcf70;
-            animation: sparkle 3s ease-in-out infinite;
-        }
-
-        .sparkle:nth-child(1) {
-            top: 15%;
-            left: 15%;
-        }
-
-        .sparkle:nth-child(2) {
-            top: 25%;
-            right: 15%;
-            animation-delay: 1s;
-        }
-
-        .sparkle:nth-child(3) {
-            bottom: 20%;
-            left: 45%;
-            animation-delay: 2s;
-        }
-
-        .sparkle:nth-child(4) {
-            bottom: 30%;
-            right: 10%;
-            animation-delay: .5s;
-        }
-
-        /* ANIMATIONS */
-        @keyframes slideLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-60px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes slideRight {
-            from {
-                opacity: 0;
-                transform: translateX(60px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes chefFloat {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-15px);
-            }
-        }
-
-        @keyframes foodFloat {
-            0%, 100% {
-                transform: translateY(0) rotate(0);
-            }
-            50% {
-                transform: translateY(-18px) rotate(12deg);
-            }
-        }
-
-        @keyframes sparkle {
-            0%, 100% {
-                opacity: .2;
-                transform: scale(.6);
-            }
-            50% {
-                opacity: 1;
-                transform: scale(1.4) rotate(90deg);
-            }
-        }
-
-        @keyframes bounce {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        /* RECIPE SECTION */
-        .recipe-section {
-            padding: 70px 7%;
-            text-align: center;
-            background: #f8f5fa;
-            color: #241526;
-        }
-
-        .section-title {
-            font-size: 35px;
-            margin-bottom: 30px;
-        }
-
-        .search-bar input {
-            width: 100%;
-            max-width: 500px;
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 30px;
-            outline: none;
-            font-size: 16px;
-        }
-
-        .recipe-grid {
-            margin-top: 35px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 25px;
-        }
-
-        .pagination {
-            margin-top: 35px;
-        }
-
-        /* FOOTER */
-        footer {
-            padding: 25px;
-            text-align: center;
-            background: #171020;
-            color: white;
-        }
-
-        /* MOBILE RESPONSIVE */
-        @media (max-width: 768px) {
-
-            .hero {
-                min-height: auto;
-                padding: 55px 20px 35px;
-            }
-
-            .hero-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 20px;
-            }
-
-            .hero-content h1 {
-                font-size: clamp(36px, 10vw, 52px);
-            }
-
-            .hero-content p {
-                margin: 20px auto;
-                font-size: 15px;
-            }
-
-            .hero-tag {
-                font-size: 10px;
-                letter-spacing: 1px;
-            }
-
-            .hero-stats {
-                justify-content: center;
-                gap: 35px;
-            }
-
-            .hero-image {
-                min-height: 300px;
-            }
-
-            .chef-img {
-                width: 85%;
-                max-height: 350px;
-            }
-
-            .image-glow {
-                width: 220px;
-                height: 220px;
-            }
-
-            .floating-food {
-                font-size: 30px;
-            }
-
-            .section-title {
-                font-size: 27px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>I AM CHEF – Premium Recipes | Modern Cooking & Recipe Website</title>
+<meta name="description" content="I AM CHEF – Premium Recipes. Explore curated recipes, categories, cooking tips, and a fast, mobile-friendly recipe experience." />
+<link rel="canonical" href="https://iamchef.example.com/" />
+<meta property="og:title" content="I AM CHEF – Premium Recipes" />
+<meta property="og:description" content="Curated premium recipes with a fast, mobile-friendly experience." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/images/og-cover.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- NAVIGATION -->
-    <nav class="navbar">
-        <div class="logo">𝕀𝔸𝕄ℂℍ𝔼𝔽</div>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="I AM CHEF home">
+      <span class="brand-mark">IC</span>
+      <span class="brand-text">I AM CHEF</span>
+    </a>
 
-        <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-        </ul>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="#recipes">Recipes</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button class="icon-btn" id="searchToggle" aria-label="Search recipes">🔍</button>
     </nav>
+  </div>
 
-    <!-- PREMIUM HERO SECTION -->
-    <header class="hero">
+  <div class="search-bar" id="searchBar" hidden>
+    <div class="container">
+      <label for="searchInput" class="visually-hidden">Search recipes</label>
+      <input id="searchInput" type="search" placeholder="Search by name, ingredient, cuisine or diet…" autocomplete="off" />
+      <button id="clearSearch" class="ghost-btn" type="button">Clear</button>
+    </div>
+  </div>
+</header>
 
-        <div class="hero-bg-effects">
-            <span class="sparkle">✦</span>
-            <span class="sparkle">✧</span>
-            <span class="sparkle">✦</span>
-            <span class="sparkle">✧</span>
-        </div>
+<main id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Premium Cooking Experience</p>
+        <h1>Cook like a chef, every single day.</h1>
+        <p class="hero-lead">Handpicked recipes, clear steps, and kitchen-tested tips — all in one elegant place.</p>
+        <a class="primary-btn" href="#recipes">Explore Recipes</a>
+        <ul class="stats" aria-label="Recipe statistics">
+          <li><strong id="statRecipes">0</strong><span>Recipes</span></li>
+          <li><strong>14+</strong><span>Categories</span></li>
+          <li><strong>100%</strong><span>Kitchen tested</span></li>
+        </ul>
+      </div>
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/images/hero-chef.webp" alt="" width="640" height="640" loading="eager" decoding="async" />
+      </div>
+    </div>
+  </section>
 
-        <div class="hero-container">
+  <!-- FEATURED -->
+  <section class="section" id="featured">
+    <div class="container">
+      <header class="section-head">
+        <h2>Featured Recipes</h2>
+        <p>Popular picks loved by home cooks.</p>
+      </header>
+      <div class="recipe-grid" id="featuredGrid" aria-live="polite"></div>
+    </div>
+  </section>
 
-            <!-- LEFT CONTENT -->
-            <div class="hero-content">
+  <!-- CATEGORIES -->
+  <section class="section alt" id="categories">
+    <div class="container">
+      <header class="section-head">
+        <h2>Recipe Categories</h2>
+        <p>Find exactly what you're craving.</p>
+      </header>
+      <div class="category-chips" id="categoryChips" role="group" aria-label="Recipe categories"></div>
+    </div>
+  </section>
 
-                <span class="hero-tag">
-                    ✦ PREMIUM COOKING EXPERIENCE
-                </span>
+  <!-- RECIPES + FILTERS -->
+  <section class="section" id="recipes">
+    <div class="container">
+      <header class="section-head">
+        <h2 id="recipesHeading">Latest Recipes</h2>
+        <p id="recipesCount" class="muted"></p>
+      </header>
+      <div id="recipeGrid" class="recipe-grid" aria-live="polite"></div>
+      <p id="noResults" class="empty-state" hidden>No recipes matched your search. Try a different keyword or category.</p>
+      <nav class="pagination" id="pagination" aria-label="Recipe pagination"></nav>
+    </div>
+  </section>
 
-                <h1>
-                    Welcome to<br>
-                    <span class="highlight">I AM ℂℍ𝔼𝔽</span>
-                    <span class="emoji">😍</span>
-                </h1>
+  <!-- ABOUT -->
+  <section class="section alt" id="about">
+    <div class="container about-grid">
+      <div>
+        <h2>About I AM CHEF</h2>
+        <p>I AM CHEF is a premium recipe destination built for home cooks who value clarity, taste, and speed. Every recipe is structured, tested, and presented without clutter.</p>
+      </div>
+      <div class="about-stats">
+        <div><strong>Fast</strong><span>Lazy-loaded images</span></div>
+        <div><strong>Accessible</strong><span>Keyboard friendly</span></div>
+        <div><strong>Private</strong><span>Favorites stay local</span></div>
+      </div>
+    </div>
+  </section>
 
-                <p>
-                    Discover 40+ Premium Recipes from Around the World.
-                    Cook delicious meals and explore the magic of cooking!
-                </p>
+  <!-- FAVORITES -->
+  <section class="section" id="favorites">
+    <div class="container">
+      <header class="section-head">
+        <h2>Your Favorites</h2>
+        <p class="muted">Saved locally on this device.</p>
+      </header>
+      <div id="favoritesGrid" class="recipe-grid" aria-live="polite"></div>
+      <p id="noFavorites" class="empty-state" hidden>You haven't saved any recipes yet.</p>
+    </div>
+  </section>
+</main>
 
-                <a href="#recipes" class="btn-primary">
-                    Explore Recipes
-                    <i class="fas fa-arrow-right"></i>
-                </a>
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid">
+    <div>
+      <h3>I AM CHEF</h3>
+      <p>Premium recipes, made simple.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#recipes">Recipes</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@iamchef.example.com">hello@iamchef.example.com</a></li>
+        <li><a href="https://instagram.com" rel="noopener" target="_blank">Instagram</a></li>
+        <li><a href="https://youtube.com" rel="noopener" target="_blank">YouTube</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="sitemap.xml">Sitemap</a></li>
+        <li><a href="robots.txt">Robots</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copyright">© <span id="year"></span> I AM CHEF. All rights reserved.</p>
+</footer>
 
-                <div class="hero-stats">
-                    <div>
-                        <h3>40+</h3>
-                        <span>Premium Recipes</span>
-                    </div>
-
-                    <div>
-                        <h3>100%</h3>
-                        <span>Delicious Taste</span>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- RIGHT CHEF IMAGE -->
-            <div class="hero-image">
-
-                <div class="image-glow"></div>
-
-               
-
-                <div class="floating-food food-one">🍕</div>
-                <div class="floating-food food-two">🍔</div>
-                <div class="floating-food food-three">🍰</div>
-                <div class="floating-food food-four">🥗</div>
-
-            </div>
-
-        </div>
-
-    </header>
-
-    <!-- RECIPES SECTION -->
-    <section id="recipes" class="recipe-section">
-
-        <h2 class="section-title">
-            Our Premium Recipes
-        </h2>
-
-        <div class="search-bar">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search recipes..."
-            >
-        </div>
-
-        <div class="recipe-grid" id="recipeContainer">
-            <!-- Recipes loaded through JavaScript -->
-        </div>
-
-        <div class="pagination" id="pagination"></div>
-
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <p>&copy; 2026 I AM CHEF. All Rights Reserved.</p>
-    </footer>
-
-    <script src="app.js"></script>
-
+<script src="app.js" defer></script>
 </body>
 </html>
